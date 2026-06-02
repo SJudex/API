@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="/css/font-awesome.min.css">
+    <link rel="icon" href="/img/icon.png" type="image/x-icon"> 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kurale&display=swap" rel="stylesheet">
+    <title>EPI test</title>
+</head>
+<body>
+    <div class="main">
+        <div class="app">
+            <div class="app__header">Личностный опросник Айзенка (EPI).<br>Тест на определение темперамента</div>
+            <div class="app__body" v-show="showBody">
+                <button class="app__btn" @click="goToStart">
+                    <div class="app__bnt-text">Начать тестирование</div>
+                </button>
+                <button class="app__btn" @click="goToInfo">
+                    <div class="app__bnt-text">О тесте</div>
+                </button>
+                <button class="app__btn" @click="goToResult(lastTestResult)">
+                    <div class="app__bnt-text">Результат тестирования</div>
+                </button>
+            </div> 
+
+            <div class="app__body_start" v-show="showBody_start">
+                <div class="app__question">
+                    <div class="app__question-number">Вопрос № {{ number+1 }}</div>
+                    <div class="app__question-text">{{ questions[number][0] }}</div>
+                </div>
+                <div class="app__answers">
+                    <button class="app__btn"
+                    v-for="(answer, i) in questions[number][1]"
+                    @click="nextQuestions(questions[number][2][i])">
+                        <div class="app__bnt-answer">{{ answer }}</div>
+                    </button>
+                </div>
+                <div class="app__body-bnt">
+                            <button class="app__btn btn__back" @click="goToMain">
+                            <i class="fa fa-reply" aria-hidden="true"></i>
+                            </button>
+                </div>       
+            </div>
+
+            <div class="app__boby_info" v-show="showBody_info">
+                    <textarea id="text" readonly>  Личностный опросника Айзенка – подростковый опросник Ганса Юргена Айзенка, разработанный для детей и подростков возрастом от 10 до 15 лет. Данный личностный опросник предназначен для диагностики и изучения индивидуально-психологических особенностей и характерологических проявлений лиц подросткового возраста.   
+  Результаты тестирования имеют большое значение для определения и корректировки профессиональных планов обучающегося. Темперамент – врожденная характеристика, которая практически не меняется в течение жизни. Тип темперамента показывает, какие виды деятельности для человека будет более предпочтительны, какие – менее предпочтительны, а какие – противопоказаны.
+                </textarea>
+                    <a target="_blank" href="https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D1%87%D0%BD%D0%BE%D1%81%D1%82%D0%BD%D1%8B%D0%B9_%D0%BE%D0%BF%D1%80%D0%BE%D1%81%D0%BD%D0%B8%D0%BA_%D0%93%D0%B0%D0%BD%D1%81%D0%B0_%D0%90%D0%B9%D0%B7%D0%B5%D0%BD%D0%BA%D0%B0_(EPI)" class="app__btn wiki">
+                        <i class="fa fa-brands fa-wikipedia-w" aria-hidden="true"></i>
+                        <div class="app__btn-text">WIKIPEDIA</div>
+                    </a>
+                        <div class="app__body-bnt">
+                            <button class="app__btn btn__back-info" @click="goToMain">
+                            <i class="fa fa-reply" aria-hidden="true"></i>
+                            </button>
+                        </div>       
+            </div>
+
+            <div class="app__result" v-show="showResult" :data-test="resultTest">
+                <div class="result__body">
+                    <div class="result__head"><span style="font-weight: 700;">Ваш результат - {{ results[resultTest].name }}</span></div>
+                    <div class="result__text-box">
+                        <p class="about">{{ results[resultTest].about }}</p>
+                        <p class="strong"><span style="font-weight: 700;">Сильные стороны: </span>{{ results[resultTest].strong }}</p>
+                        <p class="weak"><span style="font-weight: 700;">Слабые стороны: </span>{{ results[resultTest].weak }}</p>
+                    </div>
+                </div>    
+                    <div class="result__animal">
+                        <div class="result__text">Ваше животное</div>
+                        <div class="img__animal">
+                            <img :src="'/img/'+resultTest+'.jpg'" alt="">
+                        </div>
+                    </div>
+                    <div class="app__body-bnt end__bnt-result">
+                        <button class="app__btn btn__back" @click="goToMain">
+                            <i class="fa fa-reply" aria-hidden="true"></i>
+                        </button>
+                    </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/vue.js"></script>
+    <script src="js/const.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="js/main.js"></script>
+
+</body>
+</html>
+
