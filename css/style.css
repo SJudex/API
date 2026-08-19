@@ -1,200 +1,368 @@
-* {
-margin: 0px;
-box-sizing: border-box;
+/* --- 1. ГРАДИЕНТНЫЙ ФОН И БАЗОВЫЕ НАСТРОЙКИ --- */
+:root {
+    --text-dark: #334155;
+    --text-medium: #64748b;
+    --accent-teal: #4fd1c5;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
 }
 
 body {
-background: url(../img/fon2.jpg) center/cover no-repeat;
-height: 100vh;
-font-family: "Kurale", serif;
+    font-family: 'Kurale', serif;
+    background: linear-gradient(135deg, #e0f7fa, #b2ebf2, #af59f0a7);
+    color: var(--text-dark);
+    min-height: 100dvh; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    margin: 0;
+    overflow-y: auto;       
+    overflow-x: hidden;  
+        position: relative;
+        z-index: 1;
 }
-.main {
-background: url(../img/fon.jpg) center/cover no-repeat;
-height: 20vh;
-box-shadow: 3px 10px 15px -1px rgba(197, 196, 196, 0.66);
-border-bottom: 15px solid;
-border-image: linear-gradient(to right, #007497, #69ccfe) 1;
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    z-index: -1;        
+    pointer-events: none; 
+
 }
+
+body::before {
+    width: 50vw;
+    height: 50vw;
+    top: -10vw;
+    right: -10vw;
+
+    
+    /* Делаем полупрозрачную градиентную заливку */
+    background: linear-gradient(135deg, rgba(121, 40, 202, 0.05), rgba(255, 0, 128, 0.05));
+    
+    /* border-inside имитируем через box-shadow, чтобы он работал вместе с clip-path */
+    box-shadow: inset 0 0 0 2px rgba(255, 0, 128, 0.15);
+    
+    /* Эффект Clip-path: вырезает из квадрата стильный футуристичный многоугольник */
+    clip-path: polygon(25% 0%, 100% 0%, 100% 85%, 60% 100%, 0% 50%);
+    
+    /* Добавляем легкий поворот для динамики */
+    transform: rotate(-15deg);
+    
+}
+body::after {
+    
+    width: 40vw;
+    height: 40vw;
+    bottom: -10vw;
+    left: -10vw;
+    border-radius: 50%;
+    
+    /* Делаем фигуру полностью прозрачной внутри, оставляя только стильный контур */
+    background: linear-gradient(135deg, rgba(84, 184, 239, 0.2), rgba(162, 209, 220, 0.4));
+
+    /* С помощью тени создаем ВТОРОЙ четкий контур поменьше внутри этой же фигуры */
+    box-shadow: 11px 8px 12px -2px rgba(255, 255, 255, 0.15);}
+
 .app {
-height: 100vh;
-display: flex;
-flex-direction: column;
-overflow: hidden;
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    animation: fadeInScale 0.6s ease-out forwards;
+    background: #ffffff;
 }
-.app__header{
-margin: 40px auto;
-display: flex;
-height: 10vh;
-padding: 15px;
-align-items: center;
-text-align: center;
-font-size: clamp(14px, 4vw, 24px);
-background-color: #0057c9c6;
-color: rgb(255, 255, 255);
-box-shadow: 3px 10px 15px -1px rgba(0, 0, 0, 0.48);
-border-radius: 15px;
-border-style: solid;
-border-width: 3px; 
-border-color: #001e2daf;
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
 }
+
+/* --- 2. ШАПКА САЙТА --- */
+.app__header {
+    background: transparent;
+    padding: 2rem 1.5rem 1.5rem;
+    line-height: 1.4;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+/* --- 3. ОСНОВНОЕ МЕНЮ КНОПОК --- */
 .app__body {
-height: 100vh;
-display: flex;
-flex-direction: column;
-align-items: center;
-justify-content:space-evenly;
+    background: transparent;
+    backdrop-filter: none;
+    padding: 0 1.5rem 2rem;
+    gap: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    border-bottom: 1px solid #f1f5f9;
 }
+
 .app__btn {
-padding: 10px 20px;
-display: flex;
-align-items: center;
-justify-content: center;
-text-align: center;
-min-height: 70px;
-width: 270px;
-background-color: #1978d3;
-box-shadow: 1px 2px 6px 0px rgba(11, 0, 80, 0.48);
-border-style: solid;
-border-width: 1px; 
-border-color: #001e2d;
-margin: 0 auto;
-border-radius: 30px;
-font-size: 16px;
-line-height: 20px;
-color: #fff;
-text-transform: uppercase;
-transition: box-shadow 0.3s ease;
+    width: 100%;
+    padding: 1.4rem;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
+
 .app__btn:hover {
-box-shadow: 4px 5px 10px 3px rgba(11, 0, 80, 0.35);
+    background: #f1f5f9;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
+
+/* Акцент на главной кнопке */
+.btn-primary {
+    background: linear-gradient(135deg, #e6fffa, #e0f2fe);
+    border-color: var(--accent-teal);
+    color: #0369a1;
+}
+.btn-primary:hover {
+    background: linear-gradient(135deg, #ccfbf1, #bae6fd);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(3, 105, 161, 0.12);
+}
+
+/* --- 4. ЭКРАН ТЕСТИРОВАНИЯ (ВОПРОСЫ) --- */
 .app__body_start {
-display: flex;
-flex-direction: column;
-align-items: center;
+    background: transparent;
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
 }
-.app__question {
-display: flex;
-align-items: center;
-justify-content: center;
-text-align: center;
-flex-direction: column;
-font-size: clamp(16px, 3vw, 20px);
-height: 30vh;
-width: 300px;
-margin-bottom: 10vh;
-background-image: url(../img/paper.png);
-background-repeat: no-repeat;
-background-position: center;
-background-size: cover;
-border-radius: 4px;
-padding: 10px;
+
+.app__question-number {
+    font-size: 0.9rem;
+    color: var(--text-medium);
+    margin-bottom: 0.5rem;
 }
+
+.app__question-text {
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    white-space: pre-line;
+    text-align: left;
+}
+
 .app__answers {
-display: flex;
-justify-content: space-evenly;
-gap: 50px;
-margin-bottom: 40px;
-width: 280px;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
 }
+
+.btn__back {
+    background: transparent !important;
+    border-radius: 50%;
+    width: 5vh;
+    height: 5vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.btn__back i {
+    font-size: 1.1rem;
+    color: #0369a1;
+    transition: transform 0.2s ease;
+}
+.btn__back:hover {
+    background: #f1f5f9 !important;
+    transform: translateY(-2px);}
+
+/* --- 5. ИНФО-БЛОК --- */
+.app__boby_info {
+    background: transparent;
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
 #text {
-display: flex;
-text-align: justify;
-margin: 0 auto;
-margin-top: 5vh;
-width: 40vh;
-height: 43vh;
-font-family: "Kurale", serif;
-font-size: clamp(14px, 3vw, 20px);
-line-height: 1;
-padding: 20px;
-border: 6px solid transparent; 
-border-radius: 16px;
-background-clip: padding-box, border-box;
-background-origin: border-box;
-background-image: linear-gradient(#fff, #fff), linear-gradient(45deg, #69ccfe, #014458);
+    width: 100%;
+    height: 140px;
+    background: #f8fafc;
+    padding-bottom: 5rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    resize: none;
+    font-family: inherit;
+    color: var(--text-dark);
+    outline: none;
+    font-size: 0.95rem;
 }
+
 .wiki {
-font-size: 14px;
-padding: 0;
-width: 25vh;
-height: auto;
-text-decoration: none;
-border: 1px solid;
-border-color: #001e2d;
-box-shadow: none;
-margin-top: 4vh;
+    width: 87%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 500;
+    color: var(--text-dark);
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    transition: all 0.2s ease;
+}
+.wiki i {
+    color: #af59f0a7;
+    margin-right: 15px;
+    font-weight: 900;
+    font-size: 2.5vh;
 }
 .wiki:hover {
-box-shadow: 4px 5px 10px 3px rgba(255, 255, 255, 0.35);
-}
-i.fa {
-margin: 10px;
-font-size: 25px;
-text-shadow: 3px 2px 2px
-rgba(0, 0, 0, 0.29);
-}
-.btn__back {
-width: 12vh;
-height: 12vh;
-box-shadow: rgba(0, 0, 0, 0.29);
-border-radius: 50%;
-margin-bottom: 200px;
+    background: #e2e8f0;
+    transform: translateY(-2px);
 }
 .btn__back-info {
-width: 12vh;
-height: 12vh;
-box-shadow: rgba(0, 0, 0, 0.29);
-border-radius: 50%;
-margin-top: 10px;
+    background: transparent !important;
+    border-radius: 50% !important; 
+    width: 5vh !important;       
+    height: 5vh !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: var(--shadow-sm) !important;
+    border: 1px solid #e2e8f0 !important;
+    margin-right: auto; 
 }
-.app__result{
-display: flex;
-flex-direction: column;
-align-items: center;
-justify-content: space-between;
-margin-left: 3px;
-margin-right: 3px;
-position: relative;
+
+.btn__back-info i {
+    font-size: 1.1rem;
+    color: #0369a1;
+    transition: transform 0.2s ease;
 }
-.result__body{
-display: flex;
-flex-direction: column;
-align-items: center;
-height: 35vh;
-font-size: clamp(14px, 3vw, 24px);
+.btn__back-info:hover {
+    background: #f1f5f9 !important;
+    transform: translateY(-2px);
 }
-.result__animal{
-display: flex;
-flex-direction: column;
-align-items: center;
-font-size: clamp(14px, 3vw, 24px);
-font-weight: 700;
+
+/* --- 6. РЕЗУЛЬТАТ ТЕСТА --- */
+.app__result {
+    background: transparent;
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.result__head {
+    font-size: 1.5rem;
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+}
+
+.result__text-box p {
+    margin: 0.5rem 0;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--text-medium);
+    text-align: left;
+}
+
+.result__animal {
+    text-align: center;
+}
+
+.result__text {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--text-dark);
 }
 .img__animal {
-border-radius: 20px;
-display: flex;
-margin-top: 10px;
-width: auto;
-height: 30vh;
-box-shadow: 4px 5px 10px 3px rgba(18, 17, 17, 0.071);
-overflow: hidden;
-}
-.result__text-box{    
-display: flex;
-flex-direction: column;
-text-align: center;
-}
-.about, .weak, .strong{
-margin-bottom: 5px;
-}
-.end__bnt-result{
-display: flex;
-margin-left: 70%;
-margin-top: 63vh;
-position: absolute;
-z-index: 1;
+    position: relative;
+    display: inline-block;
+    padding: 4px; 
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.6), rgba(241, 245, 249, 0.4));
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    border-radius: 16px; 
+    box-shadow: 
+        0 4px 6px -1px rgba(0, 0, 0, 0.1),
+        0 2px 4px -1px rgba(0, 0, 0, 0.1);
+    margin-top: 0.5rem;
 }
 
+.img__animal::before {
+    content: "";
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    right: -4px;
+    bottom: -4px;
+    z-index: -1;
+    background: linear-gradient(135deg, #4fd1c5, #af59f0a7); 
+    border-radius: 26px;
+    opacity: 0.4;
+}
+.img__animal img {
+    display: block;
+    width: 100%;
+    max-width: 250px;
+    height: auto;
+    border-radius: 16px; 
+    object-fit: cover;
+    border: 3px solid #ffffff35;
+    
+    box-shadow: 
+        0 20px 25px -5px rgba(0, 0, 0, 0.1),
+        0 10px 10px -5px rgba(0, 0, 0, 0.1);
+        
+    transition: transform 0.3s ease;
+}
+.img__animal:hover img {
+    transform: scale(1.02); 
+}
 
+.end__bnt-result .app__btn {
+    background: #f8fafc !important;
+    color: var(--text-dark) !important;
+    font-weight: 500;
+    border-color: #e2e8f0;
+}
+.end__bnt-result .app__btn:hover {
+    background: #e2e8f0 !important;
+}
 
+/* --- 7. АДАПТИВНОСТЬ --- */
+@media (max-width: 480px) {
+    .app {
+        max-width: 90vw;
+        border-radius: 20px;
+    }
+    .app__header {
+        font-size: 1.2rem;
+        padding: 1.5rem 1rem 1rem;
+    }
+    .app__btn {
+        font-size: 1rem;
+        padding: 1.2rem;
+    }
+    .app__question-text {
+        font-size: 1.05rem;
+    }
+}
