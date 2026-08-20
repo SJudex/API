@@ -15,12 +15,11 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 1rem;
     margin: 0;
     overflow-y: auto;       
     overflow-x: hidden;  
-        position: relative;
-        z-index: 1;
+    position: relative;
+    z-index: 1;
 }
 body::before,
 body::after {
@@ -52,7 +51,6 @@ body::before {
     
 }
 body::after {
-    
     width: 40vw;
     height: 40vw;
     bottom: -10vw;
